@@ -7,22 +7,19 @@ The project integrates a React web application, a FastAPI backend, image preproc
 
 ---
 
-## Project Demonstration
+## 🎬 Project Demonstration
 
-Watch the demonstration video of the Handwritten Amharic Character Recognition system.
+**Watch the complete project demonstration:**
 
-**[▶ Watch HACR Project Demo](video-output/brag.mp4)**
+[▶️ Watch HACR Project Demo (brag.mp4)](video-output/brag.mp4)
 
-**Video file:** `video-output/brag.mp4`
-
-The project demonstration video is included in this repository. Click the link above to open or download the video.
+The demonstration video is available in the repository under `video-output/brag.mp4`.
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Project Demonstration](#project-demonstration)
 - [Features](#features)
 - [System Architecture](#system-architecture)
 - [Dataset](#dataset)
@@ -208,24 +205,16 @@ The following results are reported for the held-out test set of 5,648 images.
 
 ### Interpretation
 
-**Top-1 Accuracy**
-
-Measures how often the highest-ranked prediction matches the correct character.
-
-**Top-5 Accuracy**
-
-Measures how often the correct character appears among the five highest-ranked predictions.
-
-The difference between these metrics indicates that the correct class is often ranked among the model's leading candidates even when it is not ranked first.
-
-The macro F1-score gives equal weight to each class, whereas weighted F1 accounts for the number of test examples in each class.
+- **Top-1 Accuracy:** Measures how often the highest-ranked prediction matches the correct character.
+- **Top-5 Accuracy:** Measures how often the correct character appears among the five highest-ranked predictions.
+- The difference between these metrics indicates that the correct class is often ranked among the model's leading candidates even when it is not ranked first.
+- The macro F1-score gives equal weight to each class, whereas weighted F1 accounts for the number of test examples in each class.
 
 These metrics describe the reported held-out test set. They should not be interpreted as measured performance on arbitrary user drawings without a separate canvas-specific evaluation.
 
 ## Technology Stack
 
 ### Machine Learning
-
 - Python
 - PyTorch
 - Torchvision
@@ -235,20 +224,17 @@ These metrics describe the reported held-out test set. They should not be interp
 - Joblib
 
 ### Backend
-
 - FastAPI
 - Uvicorn
 - Pydantic
 
 ### Frontend
-
 - React
 - TypeScript
 - Vite
 - Tailwind CSS
 
 ### Testing and Evaluation
-
 - Python integration tests
 - FastAPI test client
 - NumPy-based feature caching
@@ -303,8 +289,6 @@ handwritten-amharic-character-recognition/
 ├── vite.config.ts
 └── README.md
 ```
-
-The structure represents the principal project files. Actual contents may vary depending on the files included in the repository.
 
 ## Prerequisites
 
