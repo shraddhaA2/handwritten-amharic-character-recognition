@@ -1,10 +1,28 @@
+
 # Handwritten Amharic Character Recognition Through Transfer Learning
 
-An end-to-end machine learning system for recognizing handwritten Amharic (Ethiopic/Ge'ez) characters across **238 character classes** using transfer learning with **ResNet50** and a **Linear Support Vector Machine (LinearSVC)**. The project includes a React web application, a FastAPI backend, image preprocessing, model evaluation, and support for preset samples, uploaded images, and handwritten input through a drawing canvas.
+An end-to-end machine learning system for recognizing handwritten Amharic (Ethiopic/Ge'ez) characters across **238 character classes** using transfer learning with **ResNet50** and a **Linear Support Vector Machine (LinearSVC)**.
+
+The project integrates a React web application, a FastAPI backend, image preprocessing, model evaluation, and support for preset samples, uploaded images, and handwritten input through a drawing canvas.
+
+---
+
+## Project Demonstration
+
+Watch the demonstration video of the Handwritten Amharic Character Recognition system.
+
+**[▶ Watch HACR Project Demo](video-output/brag.mp4)**
+
+**Video file:** `video-output/brag.mp4`
+
+The project demonstration video is included in this repository. Click the link above to open or download the video.
+
+---
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Project Demonstration](#project-demonstration)
 - [Features](#features)
 - [System Architecture](#system-architecture)
 - [Dataset](#dataset)
@@ -22,6 +40,9 @@ An end-to-end machine learning system for recognizing handwritten Amharic (Ethio
 - [Limitations](#limitations)
 - [Future Improvements](#future-improvements)
 - [References](#references)
+- [Author](#author)
+
+---
 
 ## Overview
 
@@ -31,9 +52,9 @@ This project addresses the problem using a transfer-learning pipeline that extra
 
 The system supports three input methods:
 
-- **Preset samples:** Test the model using sample images provided with the application.
-- **Image upload:** Upload an image of a handwritten Amharic character.
-- **Drawing canvas:** Draw a character directly in the browser and submit it for recognition.
+- **Preset Samples:** Test the model using sample images provided with the application.
+- **Image Upload:** Upload an image of a handwritten Amharic character.
+- **Drawing Canvas:** Draw a character directly in the browser and submit it for recognition.
 
 The application returns the predicted character, its associated class information, and ranked alternative predictions.
 
@@ -56,38 +77,40 @@ The application returns the predicted character, its associated class informatio
 
 The application follows a modular architecture that separates image preprocessing, feature extraction, classification, and web-based inference.
 
+### Model Pipeline
+
 ```text
-              Input Character Image
-                       |
-                       v
-              Image Preprocessing
-                       |
-                       v
-             Resize to 224 x 224
-                       |
-                       v
-              Pretrained ResNet50
-                       |
-                       v
-         Global Average Pooling Layer
-                       |
-                       v
-          2,048-D Feature Representation
-                       |
-                       v
-              LinearSVC Classifier
-                       |
-                       v
-             Predicted Class Index
-                       |
-                       v
-              Label Mapping Layer
-                       |
-                       v
-          Ethiopic Character and Metadata
-                       |
-                       v
-         Prediction and Top-5 Candidates
+             Input Character Image
+                      |
+                      v
+             Image Preprocessing
+                      |
+                      v
+              Resize to 224 x 224
+                      |
+                      v
+             Pretrained ResNet50
+                      |
+                      v
+        Global Average Pooling Layer
+                      |
+                      v
+         2,048-D Feature Representation
+                      |
+                      v
+             LinearSVC Classifier
+                      |
+                      v
+            Predicted Class Index
+                      |
+                      v
+             Label Mapping Layer
+                      |
+                      v
+         Ethiopic Character and Metadata
+                      |
+                      v
+        Prediction and Top-5 Candidates
 ```
 
 ### Image Preprocessing
@@ -130,7 +153,7 @@ The final class index is mapped to its corresponding Ethiopic glyph and associat
 The project uses the Fetulhak handwritten Amharic character dataset.
 
 | Property | Value |
-|---|---|
+|---|---:|
 | Total annotated images | 37,652 |
 | Number of classes | 238 |
 | Approximate images per class | 158 on average |
@@ -141,7 +164,7 @@ The dataset annotations are stored in `data/metadata.csv`, while the image files
 
 A stratified split is used to maintain class representation across the training, validation, and test subsets.
 
-**Data integrity note:** If multiple images originate from the same writer or source, a writer-independent or source-independent split should also be evaluated to determine how well the model generalizes to unseen handwriting.
+**Data Integrity Note:** If multiple images originate from the same writer or source, a writer-independent or source-independent split should also be evaluated to determine how well the model generalizes to unseen handwriting.
 
 ## Model and Training Approach
 
@@ -158,7 +181,7 @@ The training pipeline consists of the following stages:
 
 The extracted features are cached in NumPy files, reducing the need to repeatedly execute the ResNet50 backbone during classifier experimentation.
 
-### Model artifacts
+### Model Artifacts
 
 | File | Purpose |
 |---|---|
@@ -176,18 +199,22 @@ The following results are reported for the held-out test set of 5,648 images.
 
 | Metric | Result |
 |---|---:|
-| Top-1 accuracy | 48.02% |
-| Top-5 accuracy | 76.24% |
-| Weighted precision | 0.4751 |
-| Weighted recall | 0.4802 |
-| Weighted F1-score | 0.4725 |
-| Macro F1-score | 0.4648 |
+| Top-1 Accuracy | 48.02% |
+| Top-5 Accuracy | 76.24% |
+| Weighted Precision | 0.4751 |
+| Weighted Recall | 0.4802 |
+| Weighted F1-Score | 0.4725 |
+| Macro F1-Score | 0.4648 |
 
 ### Interpretation
 
-**Top-1 accuracy** measures how often the highest-ranked prediction matches the correct character.
+**Top-1 Accuracy**
 
-**Top-5 accuracy** measures how often the correct character appears among the five highest-ranked predictions.
+Measures how often the highest-ranked prediction matches the correct character.
+
+**Top-5 Accuracy**
+
+Measures how often the correct character appears among the five highest-ranked predictions.
 
 The difference between these metrics indicates that the correct class is often ranked among the model's leading candidates even when it is not ranked first.
 
@@ -231,14 +258,17 @@ These metrics describe the reported held-out test set. They should not be interp
 
 ```text
 handwritten-amharic-character-recognition/
+│
 ├── backend/
 │   └── main.py
+│
 ├── data/
 │   ├── features/
 │   │   ├── test_features.npy
 │   │   └── test_labels.npy
 │   ├── metadata.csv
 │   └── samples/
+│
 ├── ml/
 │   ├── config.py
 │   ├── dataset.py
@@ -247,24 +277,34 @@ handwritten-amharic-character-recognition/
 │   ├── train.py
 │   ├── predict.py
 │   └── evaluate.py
+│
 ├── models/
 │   ├── svm_resnet50.joblib
 │   ├── label_mapping.json
 │   └── training_results.json
+│
 ├── public/
 │   └── samples/
+│
 ├── src/
 │   ├── App.tsx
 │   ├── index.css
 │   ├── main.tsx
 │   └── types.ts
+│
 ├── tests/
 │   └── test_backend.py
+│
+├── video-output/
+│   └── brag.mp4
+│
 ├── requirements.txt
 ├── package.json
 ├── vite.config.ts
 └── README.md
 ```
+
+The structure represents the principal project files. Actual contents may vary depending on the files included in the repository.
 
 ## Prerequisites
 
@@ -279,7 +319,7 @@ The repository should contain the trained model files and label mapping. If thes
 
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/shraddhaA2/handwritten-amharic-character-recognition.git
@@ -287,7 +327,9 @@ git clone https://github.com/shraddhaA2/handwritten-amharic-character-recognitio
 cd handwritten-amharic-character-recognition
 ```
 
-### 2. Install Python dependencies
+### 2. Install Python Dependencies
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
@@ -320,13 +362,13 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Install frontend dependencies
+### 3. Install Frontend Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Verify the required model files
+### 4. Verify the Required Model Files
 
 Ensure the following files are present:
 
@@ -348,7 +390,7 @@ If the model or dataset artifacts are excluded from version control, follow the 
 
 Start the backend and frontend in separate terminals.
 
-### Terminal 1: FastAPI backend
+### Terminal 1: FastAPI Backend
 
 Activate the Python virtual environment and run:
 
@@ -364,7 +406,7 @@ Interactive API documentation:
 
 `http://localhost:8000/docs`
 
-### Terminal 2: React frontend
+### Terminal 2: React Frontend
 
 From the repository root, run:
 
@@ -380,7 +422,7 @@ The Vite configuration should proxy API requests to the FastAPI backend on port 
 
 ## Making Predictions
 
-### Using the web application
+### Using the Web Application
 
 1. Start the backend and frontend.
 2. Open the frontend in your browser.
@@ -388,7 +430,7 @@ The Vite configuration should proxy API requests to the FastAPI backend on port 
 4. Submit the image for recognition.
 5. Review the predicted character and ranked alternative candidates.
 
-### Using the command line
+### Using the Command Line
 
 The project provides a CLI inference module for testing individual images without starting the web server.
 
@@ -406,7 +448,7 @@ python -m ml.predict data/samples/225fe.134.jpg
 
 The output includes the predicted glyph, phonetic label, class identifier, decision score, and top-five candidate list, depending on the implemented output configuration.
 
-### Understanding classifier scores
+### Understanding Classifier Scores
 
 `LinearSVC` produces decision scores rather than native probability estimates.
 
@@ -473,16 +515,18 @@ The FastAPI backend exposes the following documented endpoint categories.
 
 The frontend may access these endpoints through the configured Vite proxy.
 
-For exact request formats, required fields, response schemas, and error codes, inspect the running API documentation at `http://localhost:8000/docs`.
+For exact request formats, required fields, response schemas, and error codes, inspect the running API documentation at:
+
+`http://localhost:8000/docs`
 
 ## Limitations
 
-- **Moderate top-1 accuracy:** The current reported accuracy is 48.02%, so the highest-ranked prediction is incorrect for many test examples.
-- **Similar character classes:** Small visual differences between related characters can cause misclassification.
-- **Hand-drawn input variation:** Canvas drawings may differ from dataset images in stroke width, alignment, proportions, and image contrast.
-- **Domain generalization:** Performance on the existing test split does not establish performance on handwriting from unseen users.
-- **Confidence interpretation:** Softmax-transformed SVM scores are not automatically calibrated probabilities.
-- **Offline operation:** Inference can run locally when the application dependencies and model weights are available. Initial setup may still require downloading dependencies or pretrained weights.
+- **Moderate Top-1 Accuracy:** The current reported accuracy is 48.02%, so the highest-ranked prediction is incorrect for many test examples.
+- **Similar Character Classes:** Small visual differences between related characters can cause misclassification.
+- **Hand-Drawn Input Variation:** Canvas drawings may differ from dataset images in stroke width, alignment, proportions, and image contrast.
+- **Domain Generalization:** Performance on the existing test split does not establish performance on handwriting from unseen users.
+- **Confidence Interpretation:** Softmax-transformed SVM scores are not automatically calibrated probabilities.
+- **Offline Operation:** Inference can run locally when the application dependencies and model weights are available. Initial setup may still require downloading dependencies or pretrained weights.
 
 ## Future Improvements
 
