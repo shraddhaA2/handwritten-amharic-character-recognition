@@ -9,11 +9,17 @@ The project integrates a React web application, a FastAPI backend, image preproc
 
 ## 🎬 Project Demonstration
 
-**Watch the complete project demonstration:**
+**Watch the complete HACR project demonstration:**
 
-[▶️ Watch HACR Project Demo (brag.mp4)](video-output/brag.mp4)
+[▶️ Watch Full HACR Project Video](https://github.com/shraddhaA2/handwritten-amharic-character-recognition/blob/update-current-project/video-output/brag.mp4)
 
-The demonstration video is available in the repository under `video-output/brag.mp4`.
+**Download the project video:**
+
+[Download HACR Demonstration Video (MP4)](https://github.com/shraddhaA2/handwritten-amharic-character-recognition/raw/refs/heads/update-current-project/video-output/brag.mp4)
+
+The demonstration video is stored in this repository:
+
+`video-output/brag.mp4`
 
 ---
 
@@ -22,6 +28,9 @@ The demonstration video is available in the repository under `video-output/brag.
 - [Overview](#overview)
 - [Features](#features)
 - [System Architecture](#system-architecture)
+- [Image Preprocessing](#image-preprocessing)
+- [Transfer Learning with ResNet50](#transfer-learning-with-resnet50)
+- [Linear Support Vector Machine](#linear-support-vector-machine)
 - [Dataset](#dataset)
 - [Model and Training Approach](#model-and-training-approach)
 - [Evaluation Results](#evaluation-results)
@@ -31,6 +40,7 @@ The demonstration video is available in the repository under `video-output/brag.
 - [Installation and Setup](#installation-and-setup)
 - [Running the Application](#running-the-application)
 - [Making Predictions](#making-predictions)
+- [Understanding Classifier Scores](#understanding-classifier-scores)
 - [Model Evaluation](#model-evaluation)
 - [Automated Testing](#automated-testing)
 - [API Endpoints](#api-endpoints)
@@ -69,6 +79,7 @@ The application returns the predicted character, its associated class informatio
 - Command-line inference for individual images.
 - Cached feature extraction for efficient model training and evaluation.
 - Automated backend integration tests.
+- Support for preset images, uploaded images, and canvas-based handwriting.
 
 ## System Architecture
 
@@ -110,7 +121,16 @@ The application follows a modular architecture that separates image preprocessin
         Prediction and Top-5 Candidates
 ```
 
-### Image Preprocessing
+### Application Components
+
+1. **Frontend:** React and TypeScript provide the user interface for image uploads, preset samples, and handwritten input.
+2. **Backend:** FastAPI handles prediction requests and connects the frontend to the trained model.
+3. **Preprocessing:** Input images are standardized before feature extraction.
+4. **Feature Extraction:** ResNet50 generates a 2,048-dimensional feature representation.
+5. **Classification:** LinearSVC predicts the character class using the extracted features.
+6. **Label Mapping:** The predicted class is mapped to its corresponding Ethiopic character and metadata.
+
+## Image Preprocessing
 
 Input images are standardized before feature extraction.
 
@@ -127,17 +147,17 @@ For canvas input, the preprocessing pipeline also handles the inverted foregroun
 
 **Important:** The exact preprocessing operations and their order must remain consistent with the implementation used during training and inference.
 
-### Transfer Learning with ResNet50
+## Transfer Learning with ResNet50
 
 The project uses a ResNet50 convolutional neural network pretrained on ImageNet.
 
 Rather than training the entire network from scratch, the pretrained convolutional layers are frozen and used as a feature extractor. The final classification layer is replaced with an intermediate representation obtained through global average pooling.
 
-Each input image is represented by a 2,048-dimensional feature vector.
+Each input image is represented by a **2,048-dimensional feature vector**.
 
 These embeddings are then passed to the LinearSVC classifier.
 
-### Linear Support Vector Machine
+## Linear Support Vector Machine
 
 The classifier uses `LinearSVC` from scikit-learn to distinguish between the 238 character classes.
 
@@ -196,8 +216,8 @@ The following results are reported for the held-out test set of 5,648 images.
 
 | Metric | Result |
 |---|---:|
-| Top-1 Accuracy | 48.02% |
-| Top-5 Accuracy | 76.24% |
+| Top-1 Accuracy | **48.02%** |
+| Top-5 Accuracy | **76.24%** |
 | Weighted Precision | 0.4751 |
 | Weighted Recall | 0.4802 |
 | Weighted F1-Score | 0.4725 |
@@ -215,6 +235,7 @@ These metrics describe the reported held-out test set. They should not be interp
 ## Technology Stack
 
 ### Machine Learning
+
 - Python
 - PyTorch
 - Torchvision
@@ -224,17 +245,20 @@ These metrics describe the reported held-out test set. They should not be interp
 - Joblib
 
 ### Backend
+
 - FastAPI
 - Uvicorn
 - Pydantic
 
 ### Frontend
+
 - React
 - TypeScript
 - Vite
 - Tailwind CSS
 
 ### Testing and Evaluation
+
 - Python integration tests
 - FastAPI test client
 - NumPy-based feature caching
@@ -432,7 +456,7 @@ python -m ml.predict data/samples/225fe.134.jpg
 
 The output includes the predicted glyph, phonetic label, class identifier, decision score, and top-five candidate list, depending on the implemented output configuration.
 
-### Understanding Classifier Scores
+## Understanding Classifier Scores
 
 `LinearSVC` produces decision scores rather than native probability estimates.
 
